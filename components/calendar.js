@@ -1,6 +1,5 @@
-import { semester, events, eventDate, statusLabel, eventLink } from "./events.js";
+import { semester, events, today, eventDate, statusLabel, eventLink, escapeHtml } from "./events.js";
 
-const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const longDate = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 const calendar = document.querySelector("#semester-calendar");
 const agenda = document.querySelector("#semester-agenda");
@@ -13,14 +12,14 @@ function calendarEventMarkup(event) {
   const festivalGroup = event.festivalId
     ? `<a class="calendar-event-series" href="griffin-hall-haunting.html">The Griffin Hall Haunting</a>`
     : "";
-  return `<div class="calendar-event-wrap${event.festivalId ? " calendar-event-wrap--festival" : ""}">${festivalGroup}<a class="calendar-event" href="${eventLink(event)}">${eventBadge(event)}<span>${event.calendarTitle || event.title}</span></a></div>`;
+  return `<div class="calendar-event-wrap${event.festivalId ? " calendar-event-wrap--festival" : ""}">${festivalGroup}<a class="calendar-event" href="${escapeHtml(eventLink(event))}">${eventBadge(event)}<span>${escapeHtml(event.calendarTitle || event.title)}</span></a></div>`;
 }
 
 function agendaEventMarkup(event) {
   const festivalGroup = event.festivalId
     ? `<a class="agenda-event-series" href="griffin-hall-haunting.html">Part of The Griffin Hall Haunting <span aria-hidden="true">&rarr;</span></a>`
     : "";
-  return `<div class="agenda-event-wrap${event.festivalId ? " agenda-event-wrap--festival" : ""}">${festivalGroup}<a class="agenda-event" href="${eventLink(event)}"><time datetime="${event.date}">${eventDate(event).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</time><div><h3>${event.calendarTitle || event.title}</h3><p>${event.status === "Canceled" ? "University closed for the holiday" : `${event.time || "Time to be announced"} / ${event.location || "Location to be announced"}`}</p></div>${eventBadge(event)}</a></div>`;
+  return `<div class="agenda-event-wrap${event.festivalId ? " agenda-event-wrap--festival" : ""}">${festivalGroup}<a class="agenda-event" href="${escapeHtml(eventLink(event))}"><time datetime="${event.date}">${eventDate(event).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</time><div><h3>${escapeHtml(event.calendarTitle || event.title)}</h3><p>${event.status === "Canceled" ? "University closed for the holiday" : `${escapeHtml(event.time || "Time to be announced")} / ${escapeHtml(event.location || "Location to be announced")}`}</p></div>${eventBadge(event)}</a></div>`;
 }
 
 if (calendar) {
@@ -60,7 +59,7 @@ if (detail) {
   if (event) {
     document.title = `${event.title} | Northern Lights Media`;
     document.querySelector('meta[name="description"]').content = event.description;
-    detail.innerHTML = `<header><p class="events-eyebrow">${semester.name} / Northern Lights Media</p>${eventBadge(event)}<h1 id="event-title">${event.title}</h1>${event.subtitle ? `<p class="event-detail__subtitle">${event.subtitle}</p>` : ""}</header><div class="event-detail__body"><div><h2>About the event</h2><p>${event.description}</p>${event.status === "Planned" ? '<p class="events-note">This event is planned. Details may change.</p>' : ""}</div><dl class="event-facts"><div><dt>Date</dt><dd><time datetime="${event.date}">${longDate.format(eventDate(event))}</time></dd></div><div><dt>Time</dt><dd>${event.status === "Canceled" ? "No meeting" : event.time || "To be announced"}</dd></div><div><dt>Location</dt><dd>${event.status === "Canceled" ? "Not applicable" : event.location || "To be announced"}</dd></div></dl></div>`;
+    detail.innerHTML = `<header><p class="events-eyebrow">${semester.name} / Northern Lights Media</p>${eventBadge(event)}<h1 id="event-title">${escapeHtml(event.title)}</h1>${event.subtitle ? `<p class="event-detail__subtitle">${escapeHtml(event.subtitle)}</p>` : ""}</header><div class="event-detail__body"><div><h2>About the event</h2><p>${escapeHtml(event.description)}</p>${event.status === "Planned" ? '<p class="events-note">This event is planned. Details may change.</p>' : ""}</div><dl class="event-facts"><div><dt>Date</dt><dd><time datetime="${event.date}">${longDate.format(eventDate(event))}</time></dd></div><div><dt>Time</dt><dd>${event.status === "Canceled" ? "No meeting" : escapeHtml(event.time || "To be announced")}</dd></div><div><dt>Location</dt><dd>${event.status === "Canceled" ? "Not applicable" : escapeHtml(event.location || "To be announced")}</dd></div></dl></div>`;
   } else {
     detail.innerHTML = '<h1 id="event-title">Event not found</h1><p>This event is not on the current semester calendar.</p><a class="calendar-back" href="calendar.html">Browse semester events &rarr;</a>';
   }

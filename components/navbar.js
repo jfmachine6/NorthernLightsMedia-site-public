@@ -1,3 +1,5 @@
+import { renderFooter } from "./footer.js";
+
 const isPictionaryPage = window.location.pathname.toLowerCase().includes("/pictionary/");
 const homePrefix = isPictionaryPage ? "../" : "";
 const navItems = [
@@ -60,6 +62,7 @@ function renderNavbar(container) {
 const navContainer = document.querySelector("#site-nav");
 if (navContainer) {
   renderNavbar(navContainer);
+  renderFooter(homePrefix);
 }
 
 export { renderNavbar };

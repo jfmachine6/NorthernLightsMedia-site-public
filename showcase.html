@@ -11,8 +11,9 @@
     <link rel="icon" type="image/png" href="Assets/NL_Iso_B.png" />
     <link rel="stylesheet" href="styles.css?v=gallery3d" />
     <link rel="stylesheet" href="calendar.css?v=showcase-hub" />
-    <link rel="stylesheet" href="showcase.css?v=gallery3d" />
+    <link rel="stylesheet" href="showcase.css?v=notion-sync" />
     <script type="module" src="components/navbar.js?v=gallery3d"></script>
+    <script type="module" src="components/showcase-upcoming.js?v=notion-sync"></script>
   </head>
   <body>
     <header id="site-nav"></header>
@@ -55,16 +56,9 @@
           <div><p class="events-eyebrow">Coming up</p><h2 id="showcase-upcoming-title">On the horizon</h2></div>
           <a class="showcase-text-link" href="calendar.html">Full semester calendar <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <article class="showcase-upcoming__event">
-          <time datetime="2026-10-29"><span>OCT</span><strong>29</strong></time>
-          <div>
-            <h3><a href="monster-mesh.html">The Monster Mesh</a></h3>
-            <p>Northern Lights Media Halloween DFX Contest</p>
-            <p class="showcase-upcoming__meta">6:15–9:00 PM <span aria-hidden="true">/</span> Griffin Hall 231, The DFX Lab</p>
-            <p><a class="showcase-text-link" href="griffin-hall-haunting.html">Explore The Griffin Hall Haunting festival</a></p>
-          </div>
-          <a class="showcase-text-link" href="monster-mesh.html">Contest details <span aria-hidden="true">&rarr;</span></a>
-        </article>
+        <div data-upcoming-events>
+          <p class="showcase-upcoming__empty">See the <a href="calendar.html">semester calendar</a> for upcoming events.</p>
+        </div>
       </section>
     </main>
   </body>
